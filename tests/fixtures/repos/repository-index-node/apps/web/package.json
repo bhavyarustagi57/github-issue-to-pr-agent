@@ -1,0 +1,7 @@
+{
+  "name": "fixture-web",
+  "dependencies": {
+    "next": "fixture-version",
+    "react": "fixture-version"
+  }
+}

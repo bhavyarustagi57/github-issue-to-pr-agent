@@ -1,0 +1,11 @@
+{
+  "name": "repository-index-fixture",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "dependencies": {
+    "react": "fixture-version"
+  },
+  "devDependencies": {
+    "vite": "fixture-version"
+  }
+}

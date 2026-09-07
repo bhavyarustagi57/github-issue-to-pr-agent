@@ -1,0 +1,41 @@
+{
+  "name": "github-issue-to-pr-agent",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "web:dev": "npm run dev --workspace @issue-to-pr/web",
+    "web:build": "npm run build --workspace @issue-to-pr/web",
+    "web:lint": "npm run lint --workspace @issue-to-pr/web",
+    "web:typecheck": "npm run typecheck --workspace @issue-to-pr/web",
+    "web:test": "npm run test --workspace @issue-to-pr/web",
+    "api:sync": "node scripts/api.mjs sync",
+    "api:lock": "node scripts/api.mjs lock",
+    "api:dev": "node scripts/api.mjs dev",
+    "api:start": "node scripts/api.mjs start",
+    "worker:dev": "node scripts/api.mjs worker-dev",
+    "worker:test": "node scripts/api.mjs worker-test",
+    "api:test": "node scripts/api.mjs test",
+    "api:test-db": "node scripts/api.mjs test-db",
+    "api:test-async": "node scripts/api.mjs test-async",
+    "api:lint": "node scripts/api.mjs lint",
+    "api:format": "node scripts/api.mjs format",
+    "api:format-check": "node scripts/api.mjs format-check",
+    "api:typecheck": "node scripts/api.mjs typecheck",
+    "api:db:upgrade": "node scripts/api.mjs db-upgrade",
+    "api:db:downgrade": "node scripts/api.mjs db-downgrade",
+    "api:db:current": "node scripts/api.mjs db-current",
+    "scripts:test": "node --test scripts/api.test.mjs",
+    "sandbox:test": "node scripts/sandbox.mjs test",
+    "sandbox:serve": "node scripts/sandbox.mjs serve",
+    "verify:sandbox": "node scripts/sandbox.mjs integration",
+    "eval": "npm run eval:deterministic",
+    "eval:deterministic": "node scripts/evals.mjs deterministic",
+    "eval:model": "node scripts/evals.mjs model",
+    "verify": "node scripts/verify.mjs",
+    "verify:db": "npm run api:test-db",
+    "verify:async": "node scripts/verify-async.mjs"
+  }
+}

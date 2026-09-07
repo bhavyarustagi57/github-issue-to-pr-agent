@@ -1,0 +1,4 @@
+ignored/
+generated/
+*.log
+!keep.log

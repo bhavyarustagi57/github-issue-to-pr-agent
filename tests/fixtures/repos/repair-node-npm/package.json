@@ -1,0 +1,12 @@
+{
+  "name": "controlled-repair-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@10.8.2",
+  "scripts": {
+    "build": "node --check src/value.js",
+    "lint": "node --check test/value.test.js",
+    "test": "node --test"
+  }
+}

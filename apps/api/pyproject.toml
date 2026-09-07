@@ -1,0 +1,50 @@
+[project]
+name = "issue-to-pr-api"
+version = "0.1.0"
+description = "FastAPI and PostgreSQL foundation for the GitHub Issue to PR agent"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "alembic>=1.16,<2",
+  "asyncpg>=0.30,<1",
+  "cryptography>=45,<47",
+  "dramatiq[redis]>=1.18,<2",
+  "fastapi>=0.116,<1",
+  "httpx2>=2,<3",
+  "openai>=2,<3",
+  "pydantic>=2.11,<3",
+  "pydantic-settings>=2.10,<3",
+  "redis>=5,<7",
+  "sqlalchemy[asyncio]>=2.0.41,<3",
+  "uvicorn>=0.35,<1",
+]
+
+[dependency-groups]
+dev = [
+  "mypy>=1.17,<2",
+  "pytest>=8.4,<10",
+  "ruff>=0.12,<1",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+markers = [
+  "database: requires an explicitly identified disposable PostgreSQL test database",
+  "async_infrastructure: requires explicitly identified disposable PostgreSQL and Redis",
+  "sandbox_integration: requires an explicitly configured local hardened OCI sandbox runtime",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unused_configs = true
