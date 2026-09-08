@@ -3,6 +3,16 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   agentRules: false,
   reactStrictMode: true,
+  async rewrites() {
+    const upstream = process.env.UPSTREAM_API_BASE_URL?.replace(/\/$/, "");
+    if (!upstream) return [];
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${upstream}/api/v1/:path*`,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
