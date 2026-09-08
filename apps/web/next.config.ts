@@ -4,12 +4,10 @@ const nextConfig: NextConfig = {
   agentRules: false,
   reactStrictMode: true,
   async rewrites() {
-    const upstream = process.env.UPSTREAM_API_BASE_URL?.replace(/\/$/, "");
-    if (!upstream) return [];
     return [
       {
         source: "/api/v1/:path*",
-        destination: `${upstream}/api/v1/:path*`,
+        destination: "https://issue-to-pr-bhavya-57.uaenorth.cloudapp.azure.com/api/v1/:path*",
       },
     ];
   },
