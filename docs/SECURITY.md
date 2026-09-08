@@ -1,5 +1,27 @@
 # Security Architecture and MVP Threat Model
 
+## Vercel/ngrok demo OAuth transport adapter — 2026-09-08
+
+The Next.js Node Route Handlers `/oauth/github/connect` and `/oauth/github/callback` bridge only
+OAuth navigation around the observed external-rewrite Set-Cookie delivery defect. Server-only
+`UPSTREAM_API_BASE_URL` selects an exact HTTPS upstream origin. Fetch uses GET, manual redirects,
+no-store and a 30-second timeout. Connect accepts only GitHub's HTTPS authorization endpoint;
+callback accepts only a redirect to the requesting frontend origin. The callback forwards the
+original query and only the transaction cookie. Backend error status is retained with a generic
+body; upstream bodies and exceptions are never echoed or logged.
+
+Separate Set-Cookie values are retrieved through Node `Headers.getSetCookie()` and appended
+individually, never comma-split. Only the known transaction/session cookies are accepted, with
+host-only scope and expected paths. Transaction paths (including deletion) become
+`/oauth/github/callback`; session remains `/`. Live auth cookies require HttpOnly and SameSite=Lax;
+Secure is added. Values and expiry attributes remain unchanged. Missing configuration, unsupported
+header APIs, missing transaction cookies and malformed upstream responses fail closed.
+
+Backend state/PKCE validation, token encryption and opaque sessions are unchanged. The demo keeps
+`APP_ENV=local`; the existing backend production callback-path validator is not loosened. Provider
+access logs must omit callback query strings and auth headers. Real deployed cookie delivery must
+still be checked after configuring the frontend callback in GitHub and the backend environment.
+
 ## Current Prompt 9.1 security audit — 2026-09-06
 
 This section describes current implementation and supersedes the historical/planned descriptions

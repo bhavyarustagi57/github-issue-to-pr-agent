@@ -228,6 +228,25 @@ rejects.
 
 ## Verify
 
+### Vercel/ngrok OAuth bridge
+
+Deployed web builds navigate through `/oauth/github/connect` and `/oauth/github/callback`.
+Set server-only `UPSTREAM_API_BASE_URL` in Vercel to the HTTPS ngrok origin without a path.
+Keep ordinary API/SSE routing through the existing API base/CDN rules. The bridge uses manual
+upstream redirects and separate `Set-Cookie` headers, changes only the transaction cookie path,
+and enforces Secure on browser auth cookies. It emits no-store responses and generic errors.
+
+For the local-backend demo, keep `APP_ENV=local`. Set backend `WEB_ORIGIN` to the deployed frontend
+origin and `GITHUB_CALLBACK_URL` to that origin plus `/oauth/github/callback`; register that exact
+callback in the GitHub App manually. Restart the backend after changing configuration and redeploy
+Vercel after configuring the bridge. `APP_ENV=production` currently requires the direct API callback
+path and is not compatible with this demo bridge configuration without a separately reviewed change.
+Local `npm run web:dev` keeps direct backend OAuth navigation and its existing callback settings.
+
+Neither Next.js nor ingress request logs should record callback query strings or Cookie/Set-Cookie
+headers. Verify this in the provider logging configuration. A real Vercel/ngrok/GitHub round trip is
+required after deployment; unit tests do not prove CDN cookie delivery.
+
 ```powershell
 npm run verify
 npm run eval

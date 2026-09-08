@@ -100,7 +100,9 @@ function pagePath(path: string, cursor?: string | null): string {
 }
 
 export const githubApi = {
-  connectUrl: () => `${getApiBaseUrl()}/api/v1/github/connect`,
+  connectUrl: () => process.env.NODE_ENV === "development"
+    ? `${getApiBaseUrl()}/api/v1/github/connect`
+    : "/oauth/github/connect",
 
   session: (signal?: AbortSignal) =>
     apiRequest<SessionResponse>("/api/v1/session", { signal }),

@@ -143,7 +143,7 @@ async function selectDefaultIssue() {
 beforeEach(() => {
   vi.clearAllMocks();
   githubApiMock.session.mockImplementation(() => result(session));
-  githubApiMock.connectUrl.mockReturnValue("http://localhost:8000/api/v1/github/connect");
+  githubApiMock.connectUrl.mockReturnValue("/oauth/github/connect");
   githubApiMock.connect.mockImplementation(() => result({ authorization_url: "https://github.com/login/oauth/authorize?controlled=1" }));
   githubApiMock.repositories.mockImplementation(() => result(repositoryPage([repositoryA])));
   githubApiMock.issues.mockImplementation(() => result(issuePage([issueSummary])));
@@ -157,7 +157,7 @@ describe("GitHub source preparation workspace", () => {
     render(<GitHubWorkspace />);
 
     const connect = await screen.findByRole("link", { name: "Connect GitHub" });
-    expect(connect).toHaveAttribute("href", "http://localhost:8000/api/v1/github/connect");
+    expect(connect).toHaveAttribute("href", "/oauth/github/connect");
     expect(githubApiMock.connect).not.toHaveBeenCalled();
     expect(screen.getByText("GitHub session required")).toBeInTheDocument();
     expect(screen.queryByText(repositoryA.name)).not.toBeInTheDocument();
@@ -273,7 +273,7 @@ describe("GitHub source preparation workspace", () => {
     expect(await screen.findByText("GitHub access needs attention")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Connect GitHub" })).toHaveAttribute(
       "href",
-      "http://localhost:8000/api/v1/github/connect",
+      "/oauth/github/connect",
     );
     expect(screen.queryByText("octocat · default main")).not.toBeInTheDocument();
   });

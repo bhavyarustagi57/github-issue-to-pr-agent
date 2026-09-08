@@ -1,5 +1,26 @@
 # Project State
 
+## Deployment integration handoff — 2026-09-08
+
+The scoped Vercel/ngrok OAuth bridge is implemented and locally verified. Next.js now owns
+`GET /oauth/github/connect` and `GET /oauth/github/callback`, with server-only
+`UPSTREAM_API_BASE_URL`. Production navigation uses the bridge; development navigation retains
+the direct API route. Ordinary API calls and SSE are unchanged. Cookie values, expiry, HttpOnly
+and SameSite are preserved; Secure is enforced and the transaction path is rewritten for both
+creation and deletion. Backend GitHub code, OAuth validation and all frozen workflow logic remain
+unchanged.
+
+Verification: `npm run web:test` PASS (15 files, 115 tests); `npm run web:lint` PASS;
+`npm run web:typecheck` PASS; `npm run web:build` PASS with both dynamic OAuth routes;
+`npm run api:test` PASS (405 passed, 3 guarded deselected). The initial bridge test-data shape
+failure was corrected before the final tests/typecheck/build. No dependency or lockfile changes.
+
+Next action: manually configure Vercel's upstream origin and redeploy, set backend WEB_ORIGIN to
+the frontend origin and GITHUB_CALLBACK_URL to its `/oauth/github/callback` URL, restart the local
+backend, and register that exact GitHub callback. Keep APP_ENV=local for this demo. Validate the
+real browser OAuth cookie, callback deletion, session and ordinary API requests. Live integration
+remains NOT VERIFIED; no external configuration, deployment, commit or push occurred in this task.
+
 **As of:** 2026-09-07
 
 **Current phase:** Phase 9 — **COMPLETE / AUDITED / FROZEN**; Phases 1–8 remain frozen
