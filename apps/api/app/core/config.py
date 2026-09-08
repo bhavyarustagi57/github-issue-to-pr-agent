@@ -245,12 +245,18 @@ class Settings(BaseSettings):
                 rendered = str(url).rstrip("/")
                 if not rendered.startswith(host_origin + "/") and rendered != host_origin:
                     raise ValueError(f"{name} must use the canonical GitHub HTTPS host")
+            assert self.web_origin is not None
             assert self.api_origin is not None
             assert self.github_callback_url is not None
-            expected_callback = str(self.api_origin).rstrip("/") + "/api/v1/github/callback"
-            if str(self.github_callback_url).rstrip("/") != expected_callback:
+            allowed_callbacks = {
+                str(self.api_origin).rstrip("/") + "/api/v1/github/callback",
+                str(self.web_origin).rstrip("/") + "/oauth/github/callback",
+            }
+            if str(self.github_callback_url).rstrip("/") not in allowed_callbacks:
                 raise ValueError(
-                    "GITHUB_CALLBACK_URL must be the API_ORIGIN /api/v1/github/callback path"
+                    "GITHUB_CALLBACK_URL must be either the API_ORIGIN "
+                    "/api/v1/github/callback path or the WEB_ORIGIN "
+                    "/oauth/github/callback path"
                 )
         return self
 

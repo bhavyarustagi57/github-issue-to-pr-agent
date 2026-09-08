@@ -202,3 +202,42 @@ def test_production_sandbox_control_transport_requires_https() -> None:
                 "sandbox_control_token": "sandbox-control-secret-token-1234",
             }
         )
+
+
+def test_production_accepts_web_origin_oauth_bridge_callback() -> None:
+    settings = Settings.model_validate(
+        {
+            "app_env": AppEnvironment.PRODUCTION,
+            "database_url": "postgresql+asyncpg://example.invalid/application",
+            "redis_url": "redis://example.invalid:6379/0",
+            "web_origin": "https://app.example.test",
+            "api_origin": "https://api.example.test",
+            "app_session_secret": "a" * 32,
+            "github_client_id": "client-id",
+            "github_client_secret": "client-secret",
+            "github_token_encryption_key": Fernet.generate_key().decode("ascii"),
+            "github_callback_url": "https://app.example.test/oauth/github/callback",
+        }
+    )
+
+    assert str(settings.github_callback_url).rstrip("/") == (
+        "https://app.example.test/oauth/github/callback"
+    )
+
+
+def test_production_rejects_unrelated_github_callback() -> None:
+    with pytest.raises(ValidationError, match="GITHUB_CALLBACK_URL"):
+        Settings.model_validate(
+            {
+                "app_env": AppEnvironment.PRODUCTION,
+                "database_url": "postgresql+asyncpg://example.invalid/application",
+                "redis_url": "redis://example.invalid:6379/0",
+                "web_origin": "https://app.example.test",
+                "api_origin": "https://api.example.test",
+                "app_session_secret": "a" * 32,
+                "github_client_id": "client-id",
+                "github_client_secret": "client-secret",
+                "github_token_encryption_key": Fernet.generate_key().decode("ascii"),
+                "github_callback_url": "https://evil.example.test/oauth/github/callback",
+            }
+        )
