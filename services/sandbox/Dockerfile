@@ -12,7 +12,6 @@ COPY --from=node_toolchain /usr/local/bin/node /usr/local/bin/node
 COPY --from=node_toolchain /usr/local/lib/node_modules/ /usr/local/lib/node_modules/
 # Preserve the small Node runtime library set selected by the official Bookworm Slim image while
 # keeping the Python image as the final base. Both stages share the same pinned Debian release.
-COPY --from=node_toolchain /usr/lib/x86_64-linux-gnu/libatomic.so.1* /usr/lib/x86_64-linux-gnu/
 COPY --from=node_toolchain /usr/lib/x86_64-linux-gnu/libstdc++.so.6* /usr/lib/x86_64-linux-gnu/
 COPY --from=node_toolchain /lib/x86_64-linux-gnu/libgcc_s.so.1 /lib/x86_64-linux-gnu/libgcc_s.so.1
 
